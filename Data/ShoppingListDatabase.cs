@@ -1,0 +1,40 @@
+using SQLite;
+using NituiAndreiLab7.Models;
+
+namespace NituiAndreiLab7.Data;
+
+public class ShoppingListDatabase
+{
+    private readonly Lazy<Task<SQLiteAsyncConnection>> connection = new(async () =>
+    {
+        var db = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.Flags);
+        await db.CreateTableAsync<ShopList>();
+        return db;
+    });
+
+    private Task<SQLiteAsyncConnection> GetConnectionAsync() => connection.Value;
+
+    public async Task<List<ShopList>> GetShopListsAsync()
+    {
+        var db = await GetConnectionAsync();
+        return await db.Table<ShopList>().OrderByDescending(s => s.Date).ToListAsync();
+    }
+
+    public async Task<ShopList?> GetShopListAsync(int id)
+    {
+        var db = await GetConnectionAsync();
+        return await db.Table<ShopList>().Where(s => s.ID == id).FirstOrDefaultAsync();
+    }
+
+    public async Task<int> SaveShopListAsync(ShopList slist)
+    {
+        var db = await GetConnectionAsync();
+        return slist.ID != 0 ? await db.UpdateAsync(slist) : await db.InsertAsync(slist);
+    }
+
+    public async Task<int> DeleteShopListAsync(ShopList slist)
+    {
+        var db = await GetConnectionAsync();
+        return await db.DeleteAsync(slist);
+    }
+}
