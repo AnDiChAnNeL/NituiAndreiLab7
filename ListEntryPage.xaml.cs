@@ -13,10 +13,25 @@ public partial class ListEntryPage : ContentPage
         this.database = database;
     }
 
+    private int loadVersion;
+
+    private async Task RefreshListsAsync()
+    {
+        int version = ++loadVersion;
+        var lists = await database.SearchShopListsAsync(searchBar.Text ?? string.Empty);
+        if (version == loadVersion)
+            collectionView.ItemsSource = lists;
+    }
+
+    private async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        await RefreshListsAsync();
+    }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        collectionView.ItemsSource = await database.GetShopListsAsync();
+        await RefreshListsAsync();
     }
 
     private async void OnShopListAddedClicked(object? sender, EventArgs e)

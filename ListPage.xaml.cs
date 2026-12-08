@@ -1,4 +1,5 @@
 using SQLite;
+using System.Globalization;
 using NituiAndreiLab7.Data;
 using NituiAndreiLab7.Models;
 
@@ -18,7 +19,7 @@ public partial class ListPage : ContentPage, IQueryAttributable
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         BindingContext = query.TryGetValue("ShopList", out var value) && value is ShopList slist
-            ? new ShopList { ID = slist.ID, Description = slist.Description, Date = slist.Date }
+            ? new ShopList { ID = slist.ID, Description = slist.Description, Date = slist.Date, Budget = slist.Budget }
             : new ShopList();
     }
 
@@ -31,6 +32,13 @@ public partial class ListPage : ContentPage, IQueryAttributable
             return;
         }
 
+        if (!decimal.TryParse(budgetEntry.Text, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign | NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.CurrentCulture, out decimal budget) || budget <= 0)
+        {
+            await DisplayAlertAsync("Buget invalid", "Introduceți un buget pozitiv.", "OK");
+            return;
+        }
+
+        slist.Budget = budget;
         slist.Description = slist.Description.Trim();
         slist.Date = DateTime.Now;
         try

@@ -20,6 +20,16 @@ public class ShoppingListDatabase
         return await db.Table<ShopList>().OrderByDescending(s => s.Date).ToListAsync();
     }
 
+    public async Task<List<ShopList>> SearchShopListsAsync(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return await GetShopListsAsync();
+
+        var db = await GetConnectionAsync();
+        return await db.Table<ShopList>().Where(s => s.Description.Contains(text))
+            .OrderByDescending(s => s.Date).ToListAsync();
+    }
+
     public async Task<ShopList?> GetShopListAsync(int id)
     {
         var db = await GetConnectionAsync();
