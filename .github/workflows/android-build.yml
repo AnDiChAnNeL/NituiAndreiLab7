@@ -1,0 +1,30 @@
+name: Android build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
+      - name: Build Android APK
+        run: dotnet build NituiAndreiLab7.csproj -c Release -f net10.0-android -p:AndroidPackageFormats=apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShoppingLists-APK
+          path: bin/Release/net10.0-android/**/*-Signed.apk
+          if-no-files-found: error
