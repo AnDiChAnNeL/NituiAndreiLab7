@@ -4,6 +4,8 @@
        xmlns:local="clr-namespace:NituiAndreiLab7"
        x:Class="NituiAndreiLab7.AppShell"
        Shell.FlyoutBehavior="Disabled">
-    <ShellContent Title="Welcome"
-                  ContentTemplate="{DataTemplate local:MainPage}" />
+    <TabBar>
+        <ShellContent Title="Welcome" ContentTemplate="{DataTemplate local:MainPage}" />
+        <ShellContent Title="About" ContentTemplate="{DataTemplate local:AboutPage}" />
+    </TabBar>
 </Shell>
