@@ -22,7 +22,7 @@ public class ShoppingListDatabase
 
     public async Task<List<ShopList>> SearchShopListsAsync(string text)
     {
-        if (string.IsNullOrWhiteSpace(text))
+        if (string.IsNullOrEmpty(text))
             return await GetShopListsAsync();
 
         var db = await GetConnectionAsync();
