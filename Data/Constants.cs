@@ -1,14 +1,11 @@
+using Microsoft.Maui.Devices;
+
 namespace NituiAndreiLab7.Data;
 
 public static class Constants
 {
-    public const string DatabaseFilename = "ShoppingList.db3";
-
-    public const SQLite.SQLiteOpenFlags Flags =
-        SQLite.SQLiteOpenFlags.ReadWrite |
-        SQLite.SQLiteOpenFlags.Create |
-        SQLite.SQLiteOpenFlags.SharedCache;
-
-    public static string DatabasePath =>
-        Path.Combine(FileSystem.AppDataDirectory, DatabaseFilename);
+    public static readonly string BaseAddress =
+        DeviceInfo.Platform == DevicePlatform.Android
+            ? "http://10.0.2.2:5064/"
+            : "http://localhost:5064/";
 }

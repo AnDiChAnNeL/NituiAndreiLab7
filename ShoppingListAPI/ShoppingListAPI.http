@@ -1,0 +1,48 @@
+@ShoppingListAPI_HostAddress = http://localhost:5064
+@ShopListId = 1
+
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists
+Accept: application/json
+
+###
+
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists/search?text=fructe
+Accept: application/json
+
+###
+
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+    "description": "Cumpărături weekend",
+    "budget": 100.00,
+    "date": "2026-12-19T10:00:00"
+}
+
+###
+
+PUT {{ShoppingListAPI_HostAddress}}/api/shoplists/{{ShopListId}}
+Content-Type: application/json
+
+{
+    "id": {{ShopListId}},
+    "description": "Cumpărături weekend (modificat)",
+    "budget": 100.00,
+    "date": "2026-12-19T10:00:00"
+}
+
+###
+
+DELETE {{ShoppingListAPI_HostAddress}}/api/shoplists/{{ShopListId}}
+
+###
+
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+    "description": "",
+    "budget": 100.00,
+    "date": "2026-12-19T10:00:00"
+}
